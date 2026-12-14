@@ -2,8 +2,9 @@
 
 The list of plugins in [Otium](https://otiumapp.dev/)'s store, and Otium's own plugins.
 
-Otium is a Markdown notes app with vim motions.
-A plugin is a folder of Lua that adds commands, views of a service's data, themes and more, on every platform Otium runs on.
+Otium is a fast, native platform for your work: notes, and the specs, plans and reports they turn into, each a plain Markdown file.
+Plugins bring the rest of your work into it: a service's issues, a repository's branches, commands and views of your own.
+A plugin is a folder of Lua, and runs on every platform Otium does.
 
 > The store is being built.
 > The list opens to other authors once the checks below run here; until then, a plugin is installed by copying its folder into Otium's `plugins/` folder.
