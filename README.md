@@ -1,20 +1,32 @@
 # Otium plugins
 
-The list of plugins in [Otium](https://otiumapp.dev/)'s store.
+The list of plugins in [Otium](https://otiumapp.dev/)'s store, served at <https://noahtechinc.github.io/otium-plugins/>.
 
 Otium is a fast, native platform for your work: notes, and the specs, plans and reports they turn into, each a plain Markdown file.
 Plugins bring the rest of your work into it: a service's issues, a repository's branches, commands and views of your own.
 A plugin is a folder of Lua, and runs on every platform Otium does.
 
-> The store is being built.
-> The list opens to other authors once the checks below run here; until then, a plugin is installed by copying its folder into Otium's `plugins/` folder.
+## In the list
+
+| Plugin | Version | What it does |
+| --- | --- | --- |
+| [GitHub](https://github.com/NoahTechInc/otium-github) | 0.1.0 | Keeps a vault's notes in a GitHub repository and works with its issues: syncs on its own, shows what changed, turns a note into an issue. |
+| [Nord](https://github.com/NoahTechInc/otium-nord) | 0.1.0 | Nord's arctic, north-bluish colours as a theme, dark and light. |
+
+## Install a plugin
+
+On Otium's Direct build, run **Install Plugin…** from ⌘K and type the plugin's repository, as `NoahTechInc/otium-github`, or type `:install-plugin NoahTechInc/otium-github`.
+It installs at its latest release, switched off: Settings > Plugins opens at it, beside what it may reach, and one press switches it on.
+
+> Browse, in Settings > Plugins, and the plugins page on the website are being built.
+> They will install from this list, on every build of Otium.
 
 ## What this repository is
 
-- **The list.** `plugins/` holds one small file for each plugin in the store: which repository, which commit, and its hash.
-  Settings > Plugins > Browse in the app, and the plugins page on the website, show what is listed here and nothing else.
+- **The list.** `plugins/` holds one small file for each plugin in the store: which repository, which release, and the commit its tag names.
+  Browse in the app, and the plugins page on the website, will show what is listed here and nothing else.
 - **Pointers, not code.** A plugin's code stays in its author's repository, with its issues and its history.
-  A release is pinned by its commit and its hash, so a tag moved later, or an account taken over, cannot change what users install.
+  A release is pinned by its commit, and served from an archive built once with its sha256 in the index, so a tag moved later, or an account taken over, cannot change what users install.
 - **Otium's own plugins** are listed like any other, each from its own repository: [GitHub](https://github.com/NoahTechInc/otium-github) and [Nord](https://github.com/NoahTechInc/otium-nord).
 
 ## A plugin
@@ -69,6 +81,7 @@ A plugin found harmful, or broken by a change to the API, is marked here, and Ot
 
 They are Otium's own code: an Otium release builds the program they run (`.github/checker.env` pins which), and Check Plugin… runs the same in the app.
 The checks' page, with what the plugin asks for and its size, is in the run's summary.
+A pull request's checks run this repository's scripts and pinned program as `main` has them, never the ones the pull request brings.
 
 ## What is served
 
