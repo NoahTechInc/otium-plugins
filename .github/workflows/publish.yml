@@ -34,7 +34,8 @@ jobs:
           if git ls-remote --exit-code "$address" refs/heads/gh-pages > /dev/null; then
             git clone --quiet --branch gh-pages --single-branch "$address" site
           else
-            git init --quiet --initial-branch gh-pages site
+            # SHA-1, as GitHub keeps repositories: a newer git makes SHA-256 ones, which it refuses.
+            git init --quiet --object-format sha1 --initial-branch gh-pages site
             git -C site remote add origin "$address"
           fi
 
