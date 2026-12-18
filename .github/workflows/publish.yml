@@ -1,0 +1,57 @@
+name: Publish
+
+# The list served by GitHub Pages from the gh-pages branch, once entries are merged: each entry's
+# archive built once from its commit and kept, the files a plugin's page shows beside it, and
+# index.json with each archive's sha256 (.github/scripts/publish.sh). Only `main` runs this, never a
+# pull request, so the branch's token may write.
+
+on:
+  push:
+    branches: [main]
+    paths: ["plugins/*.json", ".github/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish
+
+jobs:
+  publish:
+    name: Publish the list
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: The served files so far
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          address="https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY"
+          if git ls-remote --exit-code "$address" refs/heads/gh-pages > /dev/null; then
+            git clone --quiet --branch gh-pages --single-branch "$address" site
+          else
+            git init --quiet --initial-branch gh-pages site
+            git -C site remote add origin "$address"
+          fi
+
+      - name: The checks' program
+        id: checker
+        run: echo "program=$(.github/scripts/checker.sh)" >> "$GITHUB_OUTPUT"
+
+      - name: Build the archives and the index
+        env:
+          PROGRAM: ${{ steps.checker.outputs.program }}
+        run: .github/scripts/publish.sh site
+
+      - name: Push the served files
+        working-directory: site
+        run: |
+          git add --all
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit --quiet --message "Publish $GITHUB_SHA"
+          git push --quiet origin gh-pages

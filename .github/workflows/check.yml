@@ -1,0 +1,41 @@
+name: Checks
+
+# Each entry a pull request adds or changes: its plugin fetched at the entry's commit and checked as
+# Otium's Check Plugin… checks it (lint, load, its tests and the benchmark), by the program an Otium
+# release built (.github/checker.env). The page goes in the run's summary.
+# A pull request may come from anyone's fork: this runs with no secret and can write nothing, and the
+# plugin's Lua runs only inside the program's sandbox, with no network.
+
+on:
+  pull_request:
+    paths: ["plugins/*.json", ".github/**"]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Check the plugins
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      # The scripts and the pinned program as main has them: a pull request's own could pass its own entry.
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: .main
+          persist-credentials: false
+
+      - name: The checks' program
+        id: checker
+        run: echo "program=$(.main/.github/scripts/checker.sh)" >> "$GITHUB_OUTPUT"
+
+      - name: Check each entry added or changed
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          PROGRAM: ${{ steps.checker.outputs.program }}
+        run: .main/.github/scripts/check.sh "$BASE"

@@ -18,6 +18,7 @@
 ## Before you open this
 
 - [ ] `plugins/<id>.json` is the only file this changes
+- [ ] Check Plugin… passes on the release in Otium
 - [ ] The commit is the full commit the release's tag points to
 - [ ] `plugin.json` names the same repository as the entry
 - [ ] The plugin is mine, or I maintain it
