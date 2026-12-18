@@ -1,0 +1,106 @@
+{
+  "plugins": [
+    {
+      "id": "github",
+      "repo": "NoahTechInc/otium-github",
+      "version": "0.1.0",
+      "commit": "9e8beeb4dc791ad07da1f67ef8bf45da2935051e",
+      "archive": "archives/github-0.1.0.zip",
+      "sha256": "83c8006d7dea37ab2b35e8a0a6035dd7a737b31b3aad3faf808a89603d6aaa65",
+      "size": 24328,
+      "files": "files/github/0.1.0/",
+      "manifest": {
+        "name": "GitHub",
+        "author": "NoahTechInc",
+        "description": "Keep your notes on GitHub and work with its issues: sync on its own, see what changed, and turn a note into an issue.",
+        "repository": "https://github.com/NoahTechInc/otium-github",
+        "icon": "branch",
+        "otium": 1,
+        "hosts": [
+          "api.github.com",
+          "github.com"
+        ],
+        "changes_notes": true,
+        "settings": [
+          {
+            "key": "repo",
+            "title": "Repository",
+            "type": "text",
+            "placeholder": "owner/name",
+            "vault": true,
+            "help": "This vault's: its issues, and where Sync keeps your notes. Choose… lists yours once you sign in",
+            "button": {
+              "title": "Choose…",
+              "command": "GitHub Choose Repository"
+            }
+          },
+          {
+            "key": "sync",
+            "title": "Sync",
+            "type": "choice",
+            "choices": [
+              "Off",
+              "When the vault opens",
+              "Every 5 minutes",
+              "Every 15 minutes",
+              "Every hour"
+            ],
+            "default": "Off",
+            "vault": true,
+            "help": "Commits your changes, brings the repository's and sends yours; every choice also syncs when the vault opens"
+          },
+          {
+            "key": "state",
+            "title": "Issues",
+            "type": "choice",
+            "choices": [
+              "open",
+              "closed",
+              "all"
+            ],
+            "default": "open"
+          },
+          {
+            "key": "mine",
+            "title": "Only mine",
+            "type": "switch",
+            "default": false,
+            "help": "Issues you opened; needs you signed in"
+          }
+        ],
+        "sign_in": {
+          "service": "GitHub",
+          "client_id": "Ov23li91QukXO5FiRZxn",
+          "device_url": "https://github.com/login/device/code",
+          "token_url": "https://github.com/login/oauth/access_token",
+          "scopes": [
+            "repo"
+          ],
+          "help": "Syncs your notes and answers issues, private repositories too; GitHub asks you to allow repo access.",
+          "link": {
+            "title": "No account? Make one",
+            "url": "https://github.com/signup"
+          }
+        }
+      }
+    },
+    {
+      "id": "nord",
+      "repo": "NoahTechInc/otium-nord",
+      "version": "0.1.0",
+      "commit": "16f84653d5f749057f2ba5ffa4aa00a7447b305e",
+      "archive": "archives/nord-0.1.0.zip",
+      "sha256": "4bae9bb9bc3be042de47b84a4d92e067ffc1a8aa076488401ac7dc6bdd3d14f5",
+      "size": 6369,
+      "files": "files/nord/0.1.0/",
+      "manifest": {
+        "name": "Nord",
+        "author": "NoahTechInc",
+        "description": "Nord's arctic, north-bluish colours as a theme, dark and light: its own code colours, and every text easy to read.",
+        "repository": "https://github.com/NoahTechInc/otium-nord",
+        "icon": "snow",
+        "otium": 1
+      }
+    }
+  ]
+}
