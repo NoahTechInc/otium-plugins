@@ -1,6 +1,6 @@
 # Otium plugins
 
-The list of plugins in [Otium](https://otiumapp.dev/)'s store, and Otium's own plugins.
+The list of plugins in [Otium](https://otiumapp.dev/)'s store.
 
 Otium is a fast, native platform for your work: notes, and the specs, plans and reports they turn into, each a plain Markdown file.
 Plugins bring the rest of your work into it: a service's issues, a repository's branches, commands and views of your own.
@@ -15,7 +15,7 @@ A plugin is a folder of Lua, and runs on every platform Otium does.
   Settings > Plugins > Browse in the app, and the plugins page on the website, show what is listed here and nothing else.
 - **Pointers, not code.** A plugin's code stays in its author's repository, with its issues and its history.
   A release is pinned by its commit and its hash, so a tag moved later, or an account taken over, cannot change what users install.
-- **Otium's own plugins.** `official/` holds the plugins Otium makes, listed like any other.
+- **Otium's own plugins** are listed like any other, each from its own repository: [GitHub](https://github.com/NoahTechInc/otium-github) and [Nord](https://github.com/NoahTechInc/otium-nord).
 
 ## A plugin
 
@@ -50,10 +50,10 @@ What a plugin cannot do, on purpose:
 ## Getting into the list
 
 1. Tag a release in your plugin's repository.
-2. Open a pull request here that adds `plugins/<id>.json` (see [`plugins/`](plugins/README.md)).
-   `otium plugin publish` will open it for you once it ships.
-3. The checks run on that commit, and someone at Otium reads a plugin's first release before it is merged.
-4. Once merged, the store offers it, from an archive the checks built: everyone gets the same bytes.
+2. Run Check Plugin… on its folder in Otium: the checks here are the same.
+3. Open a pull request here that adds `plugins/<id>.json` (see [`plugins/`](plugins/README.md)).
+4. The checks run on that commit, and someone at Otium reads a plugin's first release before it is merged.
+5. Once merged, the store offers it, from an archive built from that commit: everyone gets the same bytes.
 
 An update merges on green checks alone, unless it asks for a new host or a new program, which is read again.
 A plugin found harmful, or broken by a change to the API, is marked here, and Otium switches it off and says why.
@@ -65,10 +65,18 @@ A plugin found harmful, or broken by a change to the API, is marked here, and Ot
 | Lint | the id, `plugin.json`, no file but Lua, JSON, Markdown and the images `plugin.json` names, a size limit for each |
 | Load | the plugin loads in Otium's sandbox, within the load limit, with no error |
 | Tests | the plugin's own tests, with the network and programs answered from recorded files |
-| Benchmark | its load and its commands on a vault of 10,000 notes, within Otium's budgets |
-| Platforms | the same runs on macOS, Linux and the web |
+| Benchmark | its load and each case of its tests on a vault of 10,000 notes: 1 ms and 100 ms. Over either is a warning for whoever reads the release, never a failure |
 
-`otium plugin check` runs the same checks on your machine before you publish.
+They are Otium's own code: an Otium release builds the program they run (`.github/checker.env` pins which), and Check Plugin… runs the same in the app.
+The checks' page, with what the plugin asks for and its size, is in the run's summary.
+
+## What is served
+
+`https://noahtechinc.github.io/otium-plugins/`, rebuilt when an entry is merged:
+
+- **`index.json`**: every entry, with its archive's path, sha256 and size, and the plugin's `plugin.json` at that commit.
+- **`archives/<id>-<version>.zip`**: the plugin as it is installed, without its tests and its images. Built once and kept, so a repository deleted later breaks no install.
+- **`files/<id>/<version>/`**: its `plugin.json`, `README.md`, `icon.png` and images, for its page in the store.
 
 ## Licence
 
